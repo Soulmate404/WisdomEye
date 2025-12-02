@@ -1,0 +1,14 @@
+syntax = "proto3";
+package com.grpc;
+
+message DetectionRequest {
+  bytes image = 1;
+}
+message DetectionResponse {
+  bool has_defection = 1;
+  repeated int32 defection_type = 2;
+  string pic_address = 3;
+}
+service DetectionService {
+  rpc Detect(DetectionRequest) returns (DetectionResponse);
+}
